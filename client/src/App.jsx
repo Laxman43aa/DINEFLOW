@@ -751,6 +751,749 @@ function App() {
               </div>
             </div>
           </section>
+          {/* Special Offers Section */}
+          <section
+            id="offers"
+            className="bg-[#f8f6ef] px-6 py-20"
+          >
+            <div className="mx-auto max-w-7xl">
+
+              {/* Section Heading */}
+              <div className="mb-12 text-center">
+                <span className="font-semibold uppercase tracking-widest text-[#d99a35]">
+                  Special Deals
+                </span>
+
+                <h2 className="mt-4 text-4xl font-bold text-[#173f35] md:text-5xl">
+                  Exclusive Offers Just For You
+                </h2>
+
+                <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-gray-500">
+                  Enjoy delicious food with amazing deals. Treat yourself
+                  to your favourite dishes at special prices.
+                </p>
+              </div>
+
+              {/* Offer Cards */}
+              <div className="grid gap-8 md:grid-cols-3">
+
+                {/* Offer 1 */}
+                <div className="relative overflow-hidden rounded-3xl bg-[#173f35] p-8 text-white shadow-lg transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
+                  <span className="rounded-full bg-[#d99a35] px-4 py-2 text-sm font-bold text-[#173f35]">
+                    FIRST ORDER
+                  </span>
+
+                  <h3 className="mt-8 text-4xl font-bold">
+                    20% OFF
+                  </h3>
+
+                  <p className="mt-3 text-lg font-semibold">
+                    On Your First Order
+                  </p>
+
+                  <p className="mt-3 text-sm leading-relaxed text-white/75">
+                    Get 20% discount on your first delicious meal with DineFlow.
+                  </p>
+
+                  <div className="mt-6 inline-block rounded-xl border border-dashed border-white/50 px-5 py-3 font-bold tracking-widest">
+                    WELCOME20
+                  </div>
+
+                  <a
+                    href="#explore-menu"
+                    className="mt-8 block w-fit rounded-full bg-[#d99a35] px-6 py-3 font-semibold text-[#173f35] transition duration-300 hover:bg-white"
+                  >
+                    Order Now →
+                  </a>
+                </div>
+
+                {/* Offer 2 */}
+                <div className="relative overflow-hidden rounded-3xl bg-white p-8 shadow-lg transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
+                  <span className="rounded-full bg-[#eaf0e8] px-4 py-2 text-sm font-bold text-[#173f35]">
+                    SPECIAL COMBO
+                  </span>
+
+                  <h3 className="mt-8 text-4xl font-bold text-[#173f35]">
+                    BUY 1 GET 1
+                  </h3>
+
+                  <p className="mt-3 text-lg font-semibold text-[#d99a35]">
+                    On Selected Starters
+                  </p>
+
+                  <p className="mt-3 text-sm leading-relaxed text-gray-500">
+                    Double the taste and double the happiness with our selected starters.
+                  </p>
+
+                  <div className="mt-6 text-5xl">
+                    🍽️
+                  </div>
+
+                  <a
+                    href="#explore-menu"
+                    className="mt-8 block w-fit rounded-full bg-[#173f35] px-6 py-3 font-semibold text-white transition duration-300 hover:bg-[#245b4c]"
+                  >
+                    Order Now →
+                  </a>
+                </div>
+
+                {/* Offer 3 */}
+                <div className="relative overflow-hidden rounded-3xl bg-[#eaf0e8] p-8 shadow-lg transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
+                  <span className="rounded-full bg-[#d99a35] px-4 py-2 text-sm font-bold text-[#173f35]">
+                    LIMITED OFFER
+                  </span>
+
+                  <h3 className="mt-8 text-4xl font-bold text-[#173f35]">
+                    FREE DELIVERY
+                  </h3>
+
+                  <p className="mt-3 text-lg font-semibold text-[#d99a35]">
+                    On Orders Above ₹499
+                  </p>
+
+                  <p className="mt-3 text-sm leading-relaxed text-gray-600">
+                    Order more of your favourite food and enjoy free delivery.
+                  </p>
+
+                  <div className="mt-6 text-5xl">
+                    🛵
+                  </div>
+
+                  <a
+                    href="#explore-menu"
+                    className="mt-8 block w-fit rounded-full bg-[#173f35] px-6 py-3 font-semibold text-white transition duration-300 hover:bg-[#245b4c]"
+                  >
+                    Order Now →
+                  </a>
+                </div>
+
+              </div>
+            </div>
+          </section>
+          {/* Customer Reviews Section */}
+          <section
+            id="reviews"
+            className="bg-[#fffdf7] px-6 py-20"
+          >
+            <div className="mx-auto max-w-7xl">
+
+              {/* Section Heading */}
+              <div className="mb-14 text-center">
+                <span className="font-semibold uppercase tracking-widest text-[#d99a35]">
+                  Customer Testimonials
+                </span>
+
+                <h2 className="mt-4 text-4xl font-bold text-[#173f35] md:text-5xl">
+                  What Our Customers Say
+                </h2>
+
+                <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-gray-500">
+                  Our customers are our biggest inspiration. Discover what
+                  makes their DineFlow experience special.
+                </p>
+              </div>
+
+              {/* Review Cards */}
+              <div className="grid gap-8 md:grid-cols-3">
+
+                {/* Review 1 */}
+                <div className="rounded-3xl bg-white p-8 shadow-md transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+                  <div className="text-2xl tracking-widest text-[#d99a35]">
+                    ★★★★★
+                  </div>
+
+                  <p className="mt-6 leading-relaxed text-gray-600">
+                    "Amazing food and wonderful service! The Paneer Butter
+                    Masala was absolutely delicious. I will definitely order again."
+                  </p>
+
+                  <div className="mt-8 flex items-center gap-4">
+                    <img
+                      src="https://i.pravatar.cc/100?img=12"
+                      alt="Rahul Sharma"
+                      className="h-14 w-14 rounded-full object-cover"
+                    />
+
+                    <div>
+                      <h3 className="font-bold text-[#173f35]">
+                        Rahul Sharma
+                      </h3>
+                      <p className="mt-1 text-sm text-gray-500">
+                        Regular Customer
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Review 2 */}
+                <div className="rounded-3xl bg-white p-8 shadow-md transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+                  <div className="text-2xl tracking-widest text-[#d99a35]">
+                    ★★★★★
+                  </div>
+
+                  <p className="mt-6 leading-relaxed text-gray-600">
+                    "The food quality is excellent and the ordering experience
+                    is so smooth. Everything arrived fresh and perfectly packed."
+                  </p>
+
+                  <div className="mt-8 flex items-center gap-4">
+                    <img
+                      src="https://i.pravatar.cc/100?img=47"
+                      alt="Priya Verma"
+                      className="h-14 w-14 rounded-full object-cover"
+                    />
+
+                    <div>
+                      <h3 className="font-bold text-[#173f35]">
+                        Priya Verma
+                      </h3>
+                      <p className="mt-1 text-sm text-gray-500">
+                        Happy Customer
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Review 3 */}
+                <div className="rounded-3xl bg-white p-8 shadow-md transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+                  <div className="text-2xl tracking-widest text-[#d99a35]">
+                    ★★★★★
+                  </div>
+
+                  <p className="mt-6 leading-relaxed text-gray-600">
+                    "A perfect place for delicious Indian food. Great variety,
+                    reasonable prices and a fantastic overall experience."
+                  </p>
+
+                  <div className="mt-8 flex items-center gap-4">
+                    <img
+                      src="https://i.pravatar.cc/100?img=33"
+                      alt="Amit Singh"
+                      className="h-14 w-14 rounded-full object-cover"
+                    />
+
+                    <div>
+                      <h3 className="font-bold text-[#173f35]">
+                        Amit Singh
+                      </h3>
+                      <p className="mt-1 text-sm text-gray-500">
+                        Food Lover
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </section>
+          {/* Table Reservation Section */}
+          <section
+            id="reservation"
+            className="bg-[#f8f6ef] px-6 py-20"
+          >
+            <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
+
+              {/* Left Content */}
+              <div>
+                <span className="font-semibold uppercase tracking-widest text-[#d99a35]">
+                  Book Your Experience
+                </span>
+
+                <h2 className="mt-4 text-4xl font-bold leading-tight text-[#173f35] md:text-5xl">
+                  Reserve Your Table & Enjoy Every Moment.
+                </h2>
+
+                <p className="mt-6 leading-relaxed text-gray-600">
+                  Planning a special dinner or a family gathering?
+                  Reserve your table at DineFlow and enjoy delicious
+                  food with unforgettable hospitality.
+                </p>
+
+                <div className="mt-8 space-y-5">
+
+                  <div className="flex items-center gap-4">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#eaf0e8] text-xl">
+                      📍
+                    </span>
+                    <div>
+                      <h3 className="font-bold text-[#173f35]">Our Location</h3>
+                      <p className="mt-1 text-sm text-gray-500">
+                        Mathura, Uttar Pradesh, India
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-4">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#eaf0e8] text-xl">
+                      🕒
+                    </span>
+                    <div>
+                      <h3 className="font-bold text-[#173f35]">Opening Hours</h3>
+                      <p className="mt-1 text-sm text-gray-500">
+                        Monday – Sunday | 10:00 AM – 11:00 PM
+                      </p>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+              {/* Reservation Form */}
+              <div className="rounded-3xl bg-white p-8 shadow-lg md:p-10">
+
+                <h3 className="mb-8 text-2xl font-bold text-[#173f35]">
+                  Book a Table
+                </h3>
+
+                <form className="grid gap-5 sm:grid-cols-2">
+
+                  <input
+                    type="text"
+                    placeholder="Full Name"
+                    className="w-full rounded-xl border border-[#e5e1d6] px-5 py-4 outline-none transition focus:border-[#173f35]"
+                  />
+
+                  <input
+                    type="tel"
+                    placeholder="Phone Number"
+                    className="w-full rounded-xl border border-[#e5e1d6] px-5 py-4 outline-none transition focus:border-[#173f35]"
+                  />
+
+                  <input
+                    type="email"
+                    placeholder="Email Address"
+                    className="w-full rounded-xl border border-[#e5e1d6] px-5 py-4 outline-none transition focus:border-[#173f35] sm:col-span-2"
+                  />
+
+                  <div>
+                    <label className="mb-2 block text-sm font-semibold text-[#173f35]">
+                      Reservation Date
+                    </label>
+                    <input
+                      type="date"
+                      className="w-full rounded-xl border border-[#e5e1d6] px-5 py-4 outline-none transition focus:border-[#173f35]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="mb-2 block text-sm font-semibold text-[#173f35]">
+                      Reservation Time
+                    </label>
+                    <input
+                      type="time"
+                      className="w-full rounded-xl border border-[#e5e1d6] px-5 py-4 outline-none transition focus:border-[#173f35]"
+                    />
+                  </div>
+
+                  <div className="sm:col-span-2">
+                    <label className="mb-2 block text-sm font-semibold text-[#173f35]">
+                      Number of Guests
+                    </label>
+
+                    <select
+                      defaultValue=""
+                      className="w-full cursor-pointer rounded-xl border border-[#e5e1d6] px-5 py-4 outline-none transition focus:border-[#173f35]"
+                    >
+                      <option value="" disabled>Select Guests</option>
+                      <option value="1">1 Guest</option>
+                      <option value="2">2 Guests</option>
+                      <option value="3">3 Guests</option>
+                      <option value="4">4 Guests</option>
+                      <option value="5">5 Guests</option>
+                      <option value="6">6 Guests</option>
+                      <option value="7+">7+ Guests</option>
+                    </select>
+                  </div>
+
+                  <textarea
+                    rows="3"
+                    placeholder="Special Request (Optional)"
+                    className="resize-none rounded-xl border border-[#e5e1d6] px-5 py-4 outline-none transition focus:border-[#173f35] sm:col-span-2"
+                  />
+
+                  <button
+                    type="button"
+                    className="w-full cursor-pointer rounded-full bg-[#173f35] py-4 font-semibold text-white shadow-md transition duration-300 hover:-translate-y-1 hover:bg-[#245b4c] hover:shadow-lg sm:col-span-2"
+                  >
+                    Confirm Reservation →
+                  </button>
+
+                </form>
+              </div>
+
+            </div>
+          </section>
+          {/* Food Gallery Section */}
+          <section
+            id="gallery"
+            className="bg-[#fffdf7] px-6 py-20"
+          >
+            <div className="mx-auto max-w-7xl">
+
+              {/* Section Heading */}
+              <div className="mb-12 text-center">
+                <span className="font-semibold uppercase tracking-widest text-[#d99a35]">
+                  Our Food Moments
+                </span>
+
+                <h2 className="mt-4 text-4xl font-bold text-[#173f35] md:text-5xl">
+                  A Feast For Your Eyes
+                </h2>
+
+                <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-gray-500">
+                  Explore our delicious creations and discover the flavours
+                  that make every DineFlow experience special.
+                </p>
+              </div>
+
+              {/* Gallery Grid */}
+              <div className="grid auto-rows-[220px] grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+
+                {/* Image 1 */}
+                <div className="group relative overflow-hidden rounded-3xl lg:col-span-2 lg:row-span-2">
+                  <img
+                    src="https://b.zmtcdn.com/data/pictures/2/22561902/177168533023adb45a-6677-474b-8575-fdb1a833c6ec.jpg"
+                    alt="Indian food platter with paneer tikka and biryani"
+                    loading="lazy"
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-black/20 opacity-0 transition duration-500 group-hover:opacity-100"></div>
+                </div>
+
+                {/* Image 2 */}
+                <div className="group relative overflow-hidden rounded-3xl">
+                  <img
+                    src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_400/RX_THUMBNAIL/IMAGES/VENDOR/2026/4/24/f839b19d-9360-4c7f-80a3-43a5f97c5f04_1133701.jpg"
+                    alt="Indian biryani and paneer tikka feast"
+                    loading="lazy"
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-black/20 opacity-0 transition duration-500 group-hover:opacity-100"></div>
+                </div>
+
+                {/* Image 3 */}
+                <div className="group relative overflow-hidden rounded-3xl">
+                  <img
+                    src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_300,h_300,e_grayscale,c_fit/FOOD_CATALOG/IMAGES/CMS/2025/12/13/f1b4f198-0689-42dc-a026-88fe52045375_e8f7719e-06ba-4778-a0b8-3e206790a805.jpg"
+                    alt="Traditional Indian vegetarian thali"
+                    loading="lazy"
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-black/20 opacity-0 transition duration-500 group-hover:opacity-100"></div>
+                </div>
+
+                {/* Image 4 */}
+                <div className="group relative overflow-hidden rounded-3xl">
+                  <img
+                    src="https://s3-ap-southeast-1.amazonaws.com/getz-prod/d68ca88c-94b4-40ec-9a5b-9f337924e7ab/795888177_PaneerTikkaSet.jpg"
+                    alt="Paneer tikka with rice and naan"
+                    loading="lazy"
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-black/20 opacity-0 transition duration-500 group-hover:opacity-100"></div>
+                </div>
+
+                {/* Image 5 */}
+                <div className="group relative overflow-hidden rounded-3xl">
+                  <img
+                    src="https://rs-menus-api.roocdn.com/images/f37211e0-ab43-4f7e-a848-348bddeeb890/image.jpeg?fit=crop&height=630&width=1200"
+                    alt="Indian curry biryani and naan feast"
+                    loading="lazy"
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-black/20 opacity-0 transition duration-500 group-hover:opacity-100"></div>
+                </div>
+
+              </div>
+            </div>
+          </section>
+          {/* Contact Us Section */}
+          <section
+            id="contact"
+            className="bg-[#f8f6ef] px-6 py-20"
+          >
+            <div className="mx-auto max-w-7xl">
+
+              {/* Section Heading */}
+              <div className="mb-14 text-center">
+                <span className="font-semibold uppercase tracking-widest text-[#d99a35]">
+                  Get In Touch
+                </span>
+
+                <h2 className="mt-4 text-4xl font-bold text-[#173f35] md:text-5xl">
+                  We'd Love To Hear From You
+                </h2>
+
+                <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-gray-500">
+                  Have a question, suggestion or feedback? Feel free to
+                  contact us. We're always happy to help.
+                </p>
+              </div>
+
+              <div className="grid gap-10 lg:grid-cols-2">
+
+                {/* Contact Information */}
+                <div className="rounded-3xl bg-[#173f35] p-8 text-white md:p-10">
+
+                  <h3 className="text-3xl font-bold">
+                    Contact Information
+                  </h3>
+
+                  <p className="mt-4 leading-relaxed text-white/70">
+                    Reach out to us for reservations, food orders or any
+                    questions about DineFlow.
+                  </p>
+
+                  <div className="mt-10 space-y-8">
+
+                    {/* Location */}
+                    <div className="flex items-center gap-5">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-xl">
+                        📍
+                      </span>
+                      <div>
+                        <h4 className="font-bold">Our Location</h4>
+                        <p className="mt-1 text-sm text-white/70">
+                          Mathura, Uttar Pradesh, India
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Phone */}
+                    <div className="flex items-center gap-5">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-xl">
+                        📞
+                      </span>
+                      <div>
+                        <h4 className="font-bold">Phone Number</h4>
+                        <p className="mt-1 text-sm text-white/70">
+                          +91 98765 43210
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Email */}
+                    <div className="flex items-center gap-5">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-xl">
+                        ✉️
+                      </span>
+                      <div>
+                        <h4 className="font-bold">Email Address</h4>
+                        <p className="mt-1 text-sm text-white/70">
+                          hello@dineflow.com
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Opening Hours */}
+                    <div className="flex items-center gap-5">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-xl">
+                        🕒
+                      </span>
+                      <div>
+                        <h4 className="font-bold">Opening Hours</h4>
+                        <p className="mt-1 text-sm text-white/70">
+                          Monday – Sunday | 10 AM – 11 PM
+                        </p>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+
+                {/* Contact Form */}
+                <div className="rounded-3xl bg-white p-8 shadow-lg md:p-10">
+
+                  <h3 className="mb-8 text-3xl font-bold text-[#173f35]">
+                    Send Us A Message
+                  </h3>
+
+                  <form className="space-y-5">
+
+                    <input
+                      type="text"
+                      placeholder="Your Full Name"
+                      className="w-full rounded-xl border border-[#e5e1d6] px-5 py-4 outline-none transition focus:border-[#173f35]"
+                    />
+
+                    <input
+                      type="email"
+                      placeholder="Your Email Address"
+                      className="w-full rounded-xl border border-[#e5e1d6] px-5 py-4 outline-none transition focus:border-[#173f35]"
+                    />
+
+                    <input
+                      type="text"
+                      placeholder="Subject"
+                      className="w-full rounded-xl border border-[#e5e1d6] px-5 py-4 outline-none transition focus:border-[#173f35]"
+                    />
+
+                    <textarea
+                      rows="5"
+                      placeholder="Write Your Message..."
+                      className="w-full resize-none rounded-xl border border-[#e5e1d6] px-5 py-4 outline-none transition focus:border-[#173f35]"
+                    />
+
+                    <button
+                      type="button"
+                      className="w-full cursor-pointer rounded-full bg-[#173f35] py-4 font-semibold text-white shadow-md transition duration-300 hover:-translate-y-1 hover:bg-[#245b4c] hover:shadow-lg"
+                    >
+                      Send Message →
+                    </button>
+
+                  </form>
+                </div>
+
+              </div>
+            </div>
+          </section>
+          {/* Footer Section */}
+          <footer className="bg-[#173f35] px-6 pt-16 text-white">
+
+            <div className="mx-auto grid max-w-7xl gap-12 pb-12 sm:grid-cols-2 lg:grid-cols-4">
+
+              {/* Brand Information */}
+              <div>
+                <a href="#" className="text-3xl font-bold tracking-tight">
+                  DineFlow<span className="text-[#d99a35]">.</span>
+                </a>
+
+                <p className="mt-5 max-w-xs leading-relaxed text-white/70">
+                  Smart Dining. Seamless Experience.
+                  Enjoy delicious Indian food, convenient online ordering
+                  and unforgettable dining moments.
+                </p>
+
+                {/* Social Media */}
+                <div className="mt-7 flex gap-4">
+                  <a
+                    href="#"
+                    aria-label="Facebook"
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 transition duration-300 hover:bg-[#d99a35] hover:text-[#173f35]"
+                  >
+                    f
+                  </a>
+
+                  <a
+                    href="#"
+                    aria-label="Instagram"
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 transition duration-300 hover:bg-[#d99a35] hover:text-[#173f35]"
+                  >
+                    ◎
+                  </a>
+
+                  <a
+                    href="#"
+                    aria-label="YouTube"
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 transition duration-300 hover:bg-[#d99a35] hover:text-[#173f35]"
+                  >
+                    ▶
+                  </a>
+                </div>
+              </div>
+
+              {/* Quick Links */}
+              <div>
+                <h3 className="text-xl font-bold">Quick Links</h3>
+
+                <ul className="mt-6 space-y-4 text-white/70">
+                  <li>
+                    <a href="#" className="transition hover:text-[#d99a35]">Home</a>
+                  </li>
+                  <li>
+                    <a href="#about" className="transition hover:text-[#d99a35]">About Us</a>
+                  </li>
+                  <li>
+                    <a href="#menu" className="transition hover:text-[#d99a35]">Popular Dishes</a>
+                  </li>
+                  <li>
+                    <a href="#explore-menu" className="transition hover:text-[#d99a35]">Explore Menu</a>
+                  </li>
+                  <li>
+                    <a href="#gallery" className="transition hover:text-[#d99a35]">Gallery</a>
+                  </li>
+                  <li>
+                    <a href="#contact" className="transition hover:text-[#d99a35]">Contact Us</a>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Our Services */}
+              <div>
+                <h3 className="text-xl font-bold">Our Services</h3>
+
+                <ul className="mt-6 space-y-4 text-white/70">
+                  <li>
+                    <a href="#explore-menu" className="transition hover:text-[#d99a35]">
+                      Online Food Ordering
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#reservation" className="transition hover:text-[#d99a35]">
+                      Table Reservation
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#offers" className="transition hover:text-[#d99a35]">
+                      Special Offers
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#reviews" className="transition hover:text-[#d99a35]">
+                      Customer Reviews
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#contact" className="transition hover:text-[#d99a35]">
+                      Customer Support
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Contact Information */}
+              <div>
+                <h3 className="text-xl font-bold">Contact Us</h3>
+
+                <div className="mt-6 space-y-5 text-white/70">
+
+                  <p className="flex items-start gap-3">
+                    <span>📍</span>
+                    Mathura, Uttar Pradesh, India
+                  </p>
+
+                  <p className="flex items-center gap-3">
+                    <span>📞</span>
+                    +91 98765 43210
+                  </p>
+
+                  <p className="flex items-center gap-3">
+                    <span>✉️</span>
+                    hello@dineflow.com
+                  </p>
+
+                  <p className="flex items-center gap-3">
+                    <span>🕒</span>
+                    10:00 AM – 11:00 PM
+                  </p>
+
+                </div>
+              </div>
+
+            </div>
+
+            {/* Copyright */}
+            <div className="border-t border-white/15 py-6 text-center">
+              <p className="text-sm text-white/60">
+                © 2026 DineFlow. All Rights Reserved.
+              </p>
+
+              <p className="mt-2 text-sm text-white/50">
+                Crafted with ❤️ for food lovers.
+              </p>
+            </div>
+
+          </footer>
         </>
       )
       }
