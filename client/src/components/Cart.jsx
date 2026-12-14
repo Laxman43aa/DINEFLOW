@@ -1,4 +1,4 @@
-function Cart({ cart, onBack }) {
+function Cart({ cart, onBack, onIncrease, onDecrease, onRemove, onCheckout }) {
   const totalAmount = cart.reduce(
     (total, item) => total + item.price * item.quantity,
     0
@@ -61,9 +61,29 @@ function Cart({ cart, onBack }) {
                       ₹{item.price}
                     </p>
 
-                    <p className="mt-2 text-sm text-gray-500">
-                      Quantity: {item.quantity}
-                    </p>
+                    <div className="mt-3 flex items-center gap-3">
+                      <button onClick={() => onDecrease(item.id)}
+                        className="h-8 w-8 cursor-pointer rounded-full border border-[#e5e1d6] text-lg font-semibold text-[#173f35] transition hover\:bg-[#eaf0e8]"   >
+                        −
+                      </button>
+
+                      &#x20; <span className="font-semibold text-[#173f35]">
+                        {item.quantity}   </span>
+
+                      <button
+                        onClick={() => onIncrease(item.id)}
+                        className="h-8 w-8 cursor-pointer rounded-full bg-[#173f35] text-lg font-semibold text-white transition hover\:bg-[#245b4c]" >
+                        +
+
+                        &#x20; </button>
+                    </div>
+                    <button
+                      onClick={() => onRemove(item.id)}
+                      className="mt-3 cursor-pointer text-sm font-semibold text-red-500 transition hover:text-red-700"
+                    >
+                      🗑 Remove Item
+                    </button>
+
                   </div>
 
                   <p className="text-lg font-bold text-[#173f35]">
@@ -98,7 +118,10 @@ function Cart({ cart, onBack }) {
                 </span>
               </div>
 
-              <button className="mt-8 w-full cursor-pointer rounded-full bg-[#173f35] py-4 font-semibold text-white transition duration-300 hover:bg-[#245b4c]">
+              <button
+                onClick={onCheckout}
+                className="mt-8 w-full cursor-pointer rounded-full bg-[#173f35] py-4 font-semibold text-white transition duration-300 hover:bg-[#245b4c]"
+              >
                 Proceed to Checkout →
               </button>
             </div>

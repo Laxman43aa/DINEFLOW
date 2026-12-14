@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import Navbar from './components/Navbar.jsx'
 import Cart from './components/Cart.jsx'
+import Checkout from './components/Checkout.jsx'
 
 function App() {
   const [activeCategory, setActiveCategory] = useState("All Items")
   const [cart, setCart] = useState([])
   const [showCart, setShowCart] = useState(false)
+  const [showCheckout, setShowCheckout] = useState(false)
   const menuItems = [
     {
       id: 1,
@@ -313,6 +315,32 @@ function App() {
       return [...currentCart, { ...item, quantity: 1 }]
     })
   }
+  const increaseQuantity = (id) => {
+    setCart((currentCart) =>
+      currentCart.map((item) =>
+        item.id === id
+          ? { ...item, quantity: item.quantity + 1 }
+          : item
+      )
+    )
+  }
+
+  const decreaseQuantity = (id) => {
+    setCart((currentCart) =>
+      currentCart
+        .map((item) =>
+          item.id === id
+            ? { ...item, quantity: item.quantity - 1 }
+            : item
+        )
+        .filter((item) => item.quantity > 0)
+    )
+  }
+  const removeFromCart = (id) => {
+    setCart((currentCart) =>
+      currentCart.filter((item) => item.id !== id)
+    )
+  }
   const cartCount = cart.reduce(
     (total, item) => total + item.quantity,
     0
@@ -329,10 +357,25 @@ function App() {
         cartCount={cartCount}
         onCartClick={() => setShowCart(true)}
       />
-      {showCart ? (
+      {showCheckout ? (
+        <Checkout
+          cart={cart}
+          onBack={() => {
+            setShowCheckout(false)
+            setShowCart(true)
+          }}
+        />
+      ) : showCart ? (
         <Cart
           cart={cart}
           onBack={() => setShowCart(false)}
+          onIncrease={increaseQuantity}
+          onDecrease={decreaseQuantity}
+          onRemove={removeFromCart}
+          onCheckout={() => {
+            setShowCart(false)
+            setShowCheckout(true)
+          }}
         />
       ) : (
         <>
@@ -709,7 +752,8 @@ function App() {
             </div>
           </section>
         </>
-      )}
+      )
+      }
     </>
   )
 }
