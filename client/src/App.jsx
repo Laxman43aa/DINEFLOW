@@ -4,7 +4,7 @@ import Cart from './components/Cart.jsx'
 import Checkout from './components/Checkout.jsx'
 
 function App() {
-  const [activeCategory, setActiveCategory] = useState("All Items")
+  const [activeCategory, setActiveCategory] = useState("Starters")
   const [cart, setCart] = useState([])
   const [showCart, setShowCart] = useState(false)
   const [showCheckout, setShowCheckout] = useState(false)
@@ -315,6 +315,10 @@ function App() {
       return [...currentCart, { ...item, quantity: 1 }]
     })
   }
+  const orderNow = (item) => {
+    addToCart(item)
+    setShowCart(true)
+  }
   const increaseQuantity = (id) => {
     setCart((currentCart) =>
       currentCart.map((item) =>
@@ -400,8 +404,16 @@ function App() {
 
                 <div className="mt-9 flex flex-wrap gap-4">
                   {/* Primary: Dot expands into warm cream background */}
-                  <button className="group relative inline-flex cursor-pointer items-center gap-3 overflow-hidden rounded-full border border-[#173f35] bg-[#173f35] px-8 py-4 font-semibold text-white shadow-lg transition-shadow duration-300 hover:shadow-[0_12px_30px_-8px_rgba(23,63,53,0.45)] active:scale-[0.97]">
+                  <button
+                    onClick={() =>
+                      document.getElementById("explore-menu")?.scrollIntoView({
+                        behavior: "smooth",
+                      })
+                    }
+                    className="group relative inline-flex cursor-pointer items-center gap-3 overflow-hidden rounded-full border border-[#173f35] bg-[#173f35] px-8 py-4 font-semibold text-white shadow-lg transition-shadow duration-300 hover:shadow-[0_12px_30px_-8px_rgba(23,63,53,0.45)] active:scale-[0.97]"
+                  >
                     <span className="relative z-10 h-2.5 w-2.5 rounded-full bg-[#f3ede2] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[45]" />
+
                     <span className="relative z-20 flex items-center gap-2 transition-all duration-300 group-hover:-translate-x-2 group-hover:text-[#173f35]">
                       Explore Menu
                       <span className="inline-block transition-transform duration-300 group-hover:translate-x-1.5">
@@ -411,8 +423,16 @@ function App() {
                   </button>
 
                   {/* Secondary: Center split curtain fill */}
-                  <button className="group relative inline-flex cursor-pointer items-center justify-center overflow-hidden rounded-full border border-[#173f35] px-8 py-4 font-semibold text-[#173f35] transition-all duration-300 active:scale-[0.97]">
+                  <button
+                    onClick={() =>
+                      document.getElementById("reservation")?.scrollIntoView({
+                        behavior: "smooth",
+                      })
+                    }
+                    className="group relative inline-flex cursor-pointer items-center justify-center overflow-hidden rounded-full border border-[#173f35] px-8 py-4 font-semibold text-[#173f35] transition-all duration-300 active:scale-[0.97]"
+                  >
                     <span className="absolute inset-0 scale-x-0 rounded-full bg-[#173f35] transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100" />
+
                     <span className="relative z-10 transition-colors duration-300 group-hover:text-white">
                       Book a Table
                     </span>
@@ -500,7 +520,17 @@ function App() {
                     <div className="mt-5 flex items-center justify-between">
                       <span className="text-xl font-bold text-[#d99a35]">₹249</span>
 
-                      <button className="rounded-full bg-[#173f35] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#245b4c] cursor-pointer">
+                      <button
+                        onClick={() =>
+                          orderNow({
+                            id: 101,
+                            name: "Paneer Butter Masala",
+                            price: 249,
+                            image: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=800",
+                          })
+                        }
+                        className="rounded-full bg-[#173f35] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#245b4c] cursor-pointer"
+                      >
                         Order Now
                       </button>
                     </div>
@@ -527,7 +557,17 @@ function App() {
                     <div className="mt-5 flex items-center justify-between">
                       <span className="text-xl font-bold text-[#d99a35]">₹299</span>
 
-                      <button className="rounded-full bg-[#173f35] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#245b4c] cursor-pointer">
+                      <button
+                        onClick={() =>
+                          orderNow({
+                            id: 102,
+                            name: "Hyderabadi Biryani",
+                            price: 299,
+                            image: "https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=800",
+                          })
+                        }
+                        className="rounded-full bg-[#173f35] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#245b4c] cursor-pointer"
+                      >
                         Order Now
                       </button>
                     </div>
@@ -554,7 +594,17 @@ function App() {
                     <div className="mt-5 flex items-center justify-between">
                       <span className="text-xl font-bold text-[#d99a35]">₹149</span>
 
-                      <button className="rounded-full bg-[#173f35] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#245b4c] cursor-pointer">
+                      <button
+                        onClick={() =>
+                          orderNow({
+                            id: 103,
+                            name: "Masala Dosa",
+                            price: 149,
+                            image: "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=800",
+                          })
+                        }
+                        className="rounded-full bg-[#173f35] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#245b4c] cursor-pointer"
+                      >
                         Order Now
                       </button>
                     </div>
@@ -592,48 +642,67 @@ function App() {
 
                 <button
                   onClick={() => setActiveCategory("All Items")}
-                  className="cursor-pointer rounded-full bg-[#173f35] px-7 py-3 font-semibold text-white shadow-md transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg"
+                  className={`cursor-pointer rounded-full border px-7 py-3 font-semibold transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg ${activeCategory === "All Items"
+                    ? "border-[#173f35] bg-[#173f35] text-white shadow-lg"
+                    : "border-[#e5e1d6] text-gray-600 hover:border-[#173f35] hover:bg-[#173f35] hover:text-white"
+                    }`}
                 >
                   All Items
                 </button>
-
                 <button
                   onClick={() => setActiveCategory("Starters")}
-                  className="cursor-pointer rounded-full border border-[#e5e1d6] px-7 py-3 font-semibold text-gray-600 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#173f35] hover:bg-[#173f35] hover:text-white hover:shadow-lg"
+                  className={`cursor-pointer rounded-full border px-7 py-3 font-semibold transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg ${activeCategory === "Starters"
+                    ? "border-[#173f35] bg-[#173f35] text-white shadow-lg"
+                    : "border-[#e5e1d6] text-gray-600 hover:border-[#173f35] hover:bg-[#173f35] hover:text-white"
+                    }`}
                 >
                   Starters
                 </button>
-
                 <button
                   onClick={() => setActiveCategory("Main Course")}
-                  className="cursor-pointer rounded-full border border-[#e5e1d6] px-7 py-3 font-semibold text-gray-600 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#173f35] hover:bg-[#173f35] hover:text-white hover:shadow-lg"
+                  className={`cursor-pointer rounded-full border px-7 py-3 font-semibold transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg ${activeCategory === "Main Course"
+                    ? "border-[#173f35] bg-[#173f35] text-white shadow-lg"
+                    : "border-[#e5e1d6] text-gray-600 hover:border-[#173f35] hover:bg-[#173f35] hover:text-white"
+                    }`}
                 >
                   Main Course
                 </button>
 
                 <button
                   onClick={() => setActiveCategory("Rice & Biryani")}
-                  className="cursor-pointer rounded-full border border-[#e5e1d6] px-7 py-3 font-semibold text-gray-600 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#173f35] hover:bg-[#173f35] hover:text-white hover:shadow-lg"
+                  className={`cursor-pointer rounded-full border px-7 py-3 font-semibold transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg ${activeCategory === "Rice & Biryani"
+                    ? "border-[#173f35] bg-[#173f35] text-white shadow-lg"
+                    : "border-[#e5e1d6] text-gray-600 hover:border-[#173f35] hover:bg-[#173f35] hover:text-white"
+                    }`}
                 >
-                  Biryani & Rice
+                  Rice & Biryani
                 </button>
 
                 <button
                   onClick={() => setActiveCategory("Desserts")}
-                  className="cursor-pointer rounded-full border border-[#e5e1d6] px-7 py-3 font-semibold text-gray-600 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#173f35] hover:bg-[#173f35] hover:text-white hover:shadow-lg"
+                  className={`cursor-pointer rounded-full border px-7 py-3 font-semibold transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg ${activeCategory === "Desserts"
+                    ? "border-[#173f35] bg-[#173f35] text-white shadow-lg"
+                    : "border-[#e5e1d6] text-gray-600 hover:border-[#173f35] hover:bg-[#173f35] hover:text-white"
+                    }`}
                 >
                   Desserts
                 </button>
                 <button
                   onClick={() => setActiveCategory("Indian Breads")}
-                  className="cursor-pointer rounded-full border border-[#e5e1d6] px-7 py-3 font-semibold text-gray-600 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#173f35] hover:bg-[#173f35] hover:text-white hover:shadow-lg"
+                  className={`cursor-pointer rounded-full border px-7 py-3 font-semibold transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg ${activeCategory === "Indian Breads"
+                    ? "border-[#173f35] bg-[#173f35] text-white shadow-lg"
+                    : "border-[#e5e1d6] text-gray-600 hover:border-[#173f35] hover:bg-[#173f35] hover:text-white"
+                    }`}
                 >
                   Indian Breads
                 </button>
 
                 <button
                   onClick={() => setActiveCategory("Beverages")}
-                  className="cursor-pointer rounded-full border border-[#e5e1d6] px-7 py-3 font-semibold text-gray-600 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#173f35] hover:bg-[#173f35] hover:text-white hover:shadow-lg"
+                  className={`cursor-pointer rounded-full border px-7 py-3 font-semibold transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg ${activeCategory === "Beverages"
+                    ? "border-[#173f35] bg-[#173f35] text-white shadow-lg"
+                    : "border-[#e5e1d6] text-gray-600 hover:border-[#173f35] hover:bg-[#173f35] hover:text-white"
+                    }`}
                 >
                   Beverages
                 </button>
