@@ -1,6 +1,6 @@
 import { useState } from "react"
 
-function Navbar({ cartCount, onCartClick }) {
+function Navbar({ cartCount, onCartClick, onNavigate }) {
   const [menuOpen, setMenuOpen] = useState(false)
 
   const navLinks = [
@@ -31,9 +31,12 @@ function Navbar({ cartCount, onCartClick }) {
               <a
                 key={item.name}
                 href={item.link}
-                className={`font-medium transition hover:text-[#d99a35] ${
-                  index === 0 ? "text-[#173f35]" : "text-gray-600"
-                }`}
+                onClick={(e) => {
+                  e.preventDefault()
+                  onNavigate(item.link)
+                }}
+                className={`font-medium transition hover:text-[#d99a35] ${index === 0 ? "text-[#173f35]" : "text-gray-600"
+                  }`}
               >
                 {item.name}
               </a>
@@ -60,6 +63,10 @@ function Navbar({ cartCount, onCartClick }) {
             <a
               href="#reservation"
               className="rounded-full bg-[#173f35] px-6 py-3 font-semibold text-white shadow-md transition duration-300 hover:bg-[#245b4c] hover:shadow-lg"
+              onClick={(e) => {
+                e.preventDefault()
+                onNavigate("#reservation")
+              }}
             >
               Book a Table
             </a>
@@ -103,18 +110,16 @@ function Navbar({ cartCount, onCartClick }) {
       {/* Mobile Sidebar Overlay */}
       <div
         onClick={() => setMenuOpen(false)}
-        className={`fixed inset-0 z-[60] bg-black/50 transition-opacity duration-300 md:hidden ${
-          menuOpen
-            ? "visible opacity-100"
-            : "invisible opacity-0"
-        }`}
+        className={`fixed inset-0 z-[60] bg-black/50 transition-opacity duration-300 md:hidden ${menuOpen
+          ? "visible opacity-100"
+          : "invisible opacity-0"
+          }`}
       />
 
       {/* Mobile Sidebar */}
       <aside
-        className={`fixed right-0 top-0 z-[70] flex h-full w-[80%] max-w-sm flex-col bg-[#fffdf7] shadow-2xl transition-transform duration-300 ease-in-out md:hidden ${
-          menuOpen ? "translate-x-0" : "translate-x-full"
-        }`}
+        className={`fixed right-0 top-0 z-[70] flex h-full w-[80%] max-w-sm flex-col bg-[#fffdf7] shadow-2xl transition-transform duration-300 ease-in-out md:hidden ${menuOpen ? "translate-x-0" : "translate-x-full"
+          }`}
       >
 
         {/* Sidebar Header */}
@@ -149,7 +154,11 @@ function Navbar({ cartCount, onCartClick }) {
             <a
               key={item.name}
               href={item.link}
-              onClick={() => setMenuOpen(false)}
+              onClick={(e) => {
+                e.preventDefault()
+                setMenuOpen(false)
+                onNavigate(item.link)
+              }}
               className="flex items-center justify-between rounded-xl px-4 py-3 font-medium text-[#173f35] transition duration-300 hover:bg-[#173f35] hover:text-white"
             >
               {item.name}
@@ -165,7 +174,11 @@ function Navbar({ cartCount, onCartClick }) {
 
           <a
             href="#reservation"
-            onClick={() => setMenuOpen(false)}
+            onClick={(e) => {
+              e.preventDefault()
+              setMenuOpen(false)
+              onNavigate("#reservation")
+            }}
             className="block cursor-pointer rounded-full bg-[#173f35] px-6 py-4 text-center font-semibold text-white shadow-md transition duration-300 hover:bg-[#245b4c]"
           >
             Book a Table

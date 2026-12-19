@@ -356,11 +356,32 @@ function App() {
       : menuItems.filter(
         (item) => item.category === activeCategory
       )
+  const handleNavigation = (link) => {
+    setShowCart(false)
+    setShowCheckout(false)
+
+    const targetId = link.replace("#", "")
+
+    setTimeout(() => {
+      if (targetId) {
+        document.getElementById(targetId)?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        })
+      } else {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        })
+      }
+    }, 150)
+  }
   return (
     <>
       <Navbar
         cartCount={cartCount}
         onCartClick={() => setShowCart(true)}
+        onNavigate={handleNavigation}
       />
       {showCheckout ? (
         <Checkout
@@ -671,7 +692,7 @@ function App() {
               </div>
 
               {/* Food Categories */}
-              <div className="mb-10 -mx-4 overflow-x-auto px-4 sm:mx-0 sm:mb-12 sm:px-0">
+              <div className="mb-10 -mx-4 overflow-x-auto px-4 py-2 sm:mx-0 sm:mb-12 sm:px-0">
                 <div className="flex w-max gap-3 sm:w-auto sm:flex-wrap sm:justify-center sm:gap-4">
 
                   {[
@@ -1496,7 +1517,7 @@ function App() {
               </div>
             </div>
           </section>
-        
+
           {/* Footer Section */}
           <footer className="bg-[#173f35] px-5 pt-14 text-white sm:px-6 sm:pt-16">
 
@@ -1682,7 +1703,7 @@ function App() {
             </div>
 
           </footer>
-          
+
         </>
       )
       }
