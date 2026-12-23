@@ -1,6 +1,6 @@
 import { useState } from "react"
 
-function Navbar({ cartCount, onCartClick, onNavigate }) {
+function Navbar({ cartCount, onCartClick, onNavigate, onLoginClick }) {
   const [menuOpen, setMenuOpen] = useState(false)
 
   const navLinks = [
@@ -56,7 +56,9 @@ function Navbar({ cartCount, onCartClick, onNavigate }) {
               </span>
             </button>
 
-            <button className="cursor-pointer font-medium text-[#173f35] transition hover:text-[#d99a35]">
+            <button
+              onClick={onLoginClick}
+              className="cursor-pointer font-medium text-[#173f35] transition hover:text-[#d99a35]">
               Login
             </button>
 
@@ -89,7 +91,9 @@ function Navbar({ cartCount, onCartClick, onNavigate }) {
             </button>
 
             {/* Login */}
-            <button className="cursor-pointer text-sm font-semibold text-[#173f35]">
+            <button
+              onClick={onLoginClick}
+              className="cursor-pointer text-sm font-semibold text-[#173f35]">
               Login
             </button>
 
