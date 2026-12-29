@@ -4,6 +4,7 @@ import Cart from './components/Cart.jsx'
 import Checkout from './components/Checkout.jsx'
 import Login from './components/Login.jsx'
 import Signup from './components/Signup.jsx'
+import ForgotPassword from './components/ForgotPassword.jsx'
 
 function App() {
   const [activeCategory, setActiveCategory] = useState("Starters")
@@ -13,6 +14,7 @@ function App() {
   const [selectedImage, setSelectedImage] = useState(null)
   const [showLogin, setShowLogin] = useState(false)
   const [showSignup, setShowSignup] = useState(false)
+  const [showForgotPassword, setShowForgotPassword] = useState(false)
   const menuItems = [
     {
       id: 1,
@@ -365,6 +367,7 @@ function App() {
     setShowCheckout(false)
     setShowLogin(false)
     setShowSignup(false)
+    setShowForgotPassword(false)
 
     const targetId = link.replace("#", "")
 
@@ -393,6 +396,7 @@ function App() {
           setShowCheckout(false)
           setShowLogin(true)
           setShowSignup(false)
+          setShowForgotPassword(false)
         }}
       />
       {showLogin ? (
@@ -401,11 +405,22 @@ function App() {
             setShowLogin(false)
             setShowSignup(true)
           }}
+          onForgotPasswordClick={() => {
+            setShowLogin(false)
+            setShowForgotPassword(true)
+          }}
         />
       ) : showSignup ? (
         <Signup
           onLoginClick={() => {
             setShowSignup(false)
+            setShowLogin(true)
+          }}
+        />
+      ) : showForgotPassword ? (
+        <ForgotPassword
+          onLoginClick={() => {
+            setShowForgotPassword(false)
             setShowLogin(true)
           }}
         />
