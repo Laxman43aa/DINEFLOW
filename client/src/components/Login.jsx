@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function Login({ onSignupClick, onForgotPasswordClick }) {
+function Login({ onSignupClick, onForgotPasswordClick, onLoginSuccess }) {
   const [showPassword, setShowPassword] = useState(false);
 
   return (
@@ -30,7 +30,12 @@ function Login({ onSignupClick, onForgotPasswordClick }) {
             Enter your details to continue.
           </p>
 
-          <form onSubmit={(e) => e.preventDefault()}>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault()
+              onLoginSuccess()
+            }}
+          >
 
             {/* Email */}
             <div className="mb-5">

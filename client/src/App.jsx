@@ -5,6 +5,8 @@ import Checkout from './components/Checkout.jsx'
 import Login from './components/Login.jsx'
 import Signup from './components/Signup.jsx'
 import ForgotPassword from './components/ForgotPassword.jsx'
+import Profile from './components/Profile.jsx'
+import AdminDashboard from './components/AdminDashboard.jsx'
 
 function App() {
   const [activeCategory, setActiveCategory] = useState("Starters")
@@ -15,6 +17,10 @@ function App() {
   const [showLogin, setShowLogin] = useState(false)
   const [showSignup, setShowSignup] = useState(false)
   const [showForgotPassword, setShowForgotPassword] = useState(false)
+  const [showProfile, setShowProfile] = useState(false)
+  const [isLoggedIn, setIsLoggedIn] = useState(false)
+  const [showAdminDashboard, setShowAdminDashboard] = useState(false)
+
   const menuItems = [
     {
       id: 1,
@@ -398,8 +404,30 @@ function App() {
           setShowSignup(false)
           setShowForgotPassword(false)
         }}
+        isLoggedIn={isLoggedIn}
+        onProfileClick={() => {
+          setShowCart(false)
+          setShowCheckout(false)
+          setShowLogin(false)
+          setShowSignup(false)
+          setShowForgotPassword(false)
+          setShowProfile(true)
+        }}
+        onAdminPreviewClick={() => {
+          setShowAdminDashboard(true)
+          setShowLogin(false)
+          setShowSignup(false)
+          setShowForgotPassword(false)
+          setShowProfile(false)
+          setShowCart(false)
+          setShowCheckout(false)
+        }}
       />
-      {showLogin ? (
+      {showAdminDashboard ? (
+        <AdminDashboard
+          onExit={() => setShowAdminDashboard(false)}
+        />
+      ) : showLogin ? (
         <Login
           onSignupClick={() => {
             setShowLogin(false)
@@ -408,6 +436,11 @@ function App() {
           onForgotPasswordClick={() => {
             setShowLogin(false)
             setShowForgotPassword(true)
+          }}
+          onLoginSuccess={() => {
+            setIsLoggedIn(true)
+            setShowLogin(false)
+            setShowProfile(true)
           }}
         />
       ) : showSignup ? (
@@ -423,28 +456,38 @@ function App() {
             setShowForgotPassword(false)
             setShowLogin(true)
           }}
-        />
-      ) : showCheckout ? (
-        <Checkout
-          cart={cart}
-          onBack={() => {
-            setShowCheckout(false)
-            setShowCart(true)
-          }}
-        />
-      ) : showCart ? (
-        <Cart
-          cart={cart}
-          onBack={() => setShowCart(false)}
-          onIncrease={increaseQuantity}
-          onDecrease={decreaseQuantity}
-          onRemove={removeFromCart}
-          onCheckout={() => {
-            setShowCart(false)
-            setShowCheckout(true)
-          }}
-        />
-      ) : (
+        />) : showProfile ? (
+          <Profile
+            onHomeClick={() => {
+              setShowProfile(false)
+            }}
+            onLogout={() => {
+              setIsLoggedIn(false)
+              setShowProfile(false)
+              setShowLogin(true)
+            }}
+          />
+        ) : showCheckout ? (
+          <Checkout
+            cart={cart}
+            onBack={() => {
+              setShowCheckout(false)
+              setShowCart(true)
+            }}
+          />
+        ) : showCart ? (
+          <Cart
+            cart={cart}
+            onBack={() => setShowCart(false)}
+            onIncrease={increaseQuantity}
+            onDecrease={decreaseQuantity}
+            onRemove={removeFromCart}
+            onCheckout={() => {
+              setShowCart(false)
+              setShowCheckout(true)
+            }}
+          />
+        ) : (
         <>
           <section className="overflow-hidden bg-[#fffdf7] px-4 py-12 sm:px-6 sm:py-16 md:py-24">
             <div className="mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-2 md:gap-10 lg:gap-16">

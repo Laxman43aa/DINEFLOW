@@ -1,6 +1,6 @@
 import { useState } from "react"
 
-function Navbar({ cartCount, onCartClick, onNavigate, onLoginClick }) {
+function Navbar({ cartCount, onCartClick, onNavigate, onLoginClick, onProfileClick, isLoggedIn, onAdminPreviewClick }) {
   const [menuOpen, setMenuOpen] = useState(false)
 
   const navLinks = [
@@ -57,11 +57,17 @@ function Navbar({ cartCount, onCartClick, onNavigate, onLoginClick }) {
             </button>
 
             <button
-              onClick={onLoginClick}
-              className="cursor-pointer font-medium text-[#173f35] transition hover:text-[#d99a35]">
-              Login
+              onClick={isLoggedIn ? onProfileClick : onLoginClick}
+              className="cursor-pointer font-medium text-[#173f35] transition hover:text-[#d99a35]"
+            >
+              {isLoggedIn ? "Profile" : "Login"}
             </button>
-
+            <button
+              onClick={onAdminPreviewClick}
+              className="bg-[#d99a35] text-white px-4 py-2 rounded-lg font-semibold hover:bg-[#c48728] transition cursor-pointer"
+            >
+              Admin Preview
+            </button>
             <a
               href="#reservation"
               className="rounded-full bg-[#173f35] px-6 py-3 font-semibold text-white shadow-md transition duration-300 hover:bg-[#245b4c] hover:shadow-lg"
@@ -92,11 +98,17 @@ function Navbar({ cartCount, onCartClick, onNavigate, onLoginClick }) {
 
             {/* Login */}
             <button
-              onClick={onLoginClick}
-              className="cursor-pointer text-sm font-semibold text-[#173f35]">
-              Login
+              onClick={isLoggedIn ? onProfileClick : onLoginClick}
+              className="cursor-pointer text-sm font-semibold text-[#173f35]"
+            >
+              {isLoggedIn ? "Profile" : "Login"}
             </button>
-
+            <button
+              onClick={onAdminPreviewClick}
+              className="bg-[#d99a35] text-white px-3 py-2 rounded-lg text-sm font-semibold cursor-pointer"
+            >
+              Admin
+            </button>
             {/* Hamburger */}
             <button
               onClick={() => setMenuOpen(true)}
